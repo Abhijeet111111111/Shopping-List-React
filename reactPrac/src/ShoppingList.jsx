@@ -25,24 +25,29 @@ export default function ShoppingList() {
     let p = document.createElement("p");
     p.textContent = "Get All Items First";
 
-
     const f = list.every((e) => {
       return e.isCompleted === true;
     });
     if (f) {
-        // to remove the message
-        const p = document.querySelector('p')
-        main.removeChild(p)
+      // to remove the message
+      const p = document.querySelectorAll("p");
+      if (p) {
+        console.log(p);
+        p.forEach((e) => {
+          main.removeChild(e);
+        });
+      }
+
       setList([]);
-      
     } else {
-        //prepending messagae
+      //prepending messagae
       main.prepend(p);
     }
   };
 
   return (
     <div id="main">
+      <h1>Shopping List</h1>
       <ul>
         {list.map((e, i) => {
           if (e) {

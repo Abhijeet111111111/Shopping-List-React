@@ -1,47 +1,47 @@
-import { useState } from "react";
-import ShoppingList from "./ShoppingList";
+import { useForm } from "react-hook-form";
 
 export default function ShoppingListForm({ renderNewList }) {
-  const [formData, setFormData] = useState({ name: "", quantity: "" });
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm({
+    defaultValues: {
+      name: "",
+      quantity: "",
+    },
+  });
 
-  const handleForm = (evt) => {
-    const fieldName = evt.target.name;
-    const newValue = evt.target.value;
-    setFormData((oldData) => {
-      return {
-        ...oldData,
-        [fieldName]: newValue,
-      };
-    });
-  };
-  const handleSubmit = (evt) => {
+  const handleSubmit2 = (formData) => {
     renderNewList(formData);
-    setFormData({ name: "", quantity: "" });
+    reset();
   };
+
   return (
     <>
-      <div>
-        <input
-          type="text"
-          name="name"
-          placeholder="name"
-          onChange={handleForm}
-          value={formData.name}
-        />
-      </div>
+      <form onSubmit={handleSubmit(handleSubmit2)}>
+        <div>
+          <input
+            placeholder="name"
+            {...register("name", { required: true, maxLength: 20 })}
+          />
+          {errors?.name && <p>item is required</p>}
+        </div>
 
-      <div>
-        <input
-          type="number"
-          name="quantity"
-          placeholder="quantity"
-          onChange={handleForm}
-          value={formData.quantity}
-        />
-      </div>
-      <div>
-        <button onClick={handleSubmit}>Submit</button>
-      </div>
+        <div>
+          <input
+            placeholder="quantity"
+            {...register("quantity", { required: true })}
+          />
+          {errors?.quantity && <p>Quantity is required</p>}
+        </div>
+        <div>
+          <button type="submit" >
+            Submit
+          </button>
+        </div>
+      </form>
     </>
   );
 }
